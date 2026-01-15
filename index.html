@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Freedom Calculator</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Financial Freedom Calculator</h1>
+                <p>See how much you could save and free up your monthly cash flow</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="calculator-section">
+                <!-- Left Column: Input Form -->
+                <div class="input-panel">
+                    <!-- Current Debt Section -->
+                    <div class="form-section">
+                        <h2 class="section-title">Your Current Debt</h2>
+                        <div class="form-group">
+                            <label for="cc-balance">Total Credit Card Balance</label>
+                            <input type="number" id="cc-balance" value="50000" placeholder="Enter amount">
+                            <span class="helper-text">Enter total credit card debt to be refinanced</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="current-apr">Current Average APR (%)</label>
+                            <input type="number" id="current-apr" value="26" step="0.1" placeholder="Enter APR">
+                            <span class="helper-text">Weighted-average APR of existing cards</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="current-payment">Current Total Monthly Payment ($)</label>
+                            <input type="number" id="current-payment" value="1267" placeholder="Enter amount">
+                            <span class="helper-text">Your current payment (comparison uses 2.5% CC minimums)</span>
+                        </div>
+                    </div>
+
+                    <!-- Additional Cash Flow Section -->
+                    <div class="form-section">
+                        <h2 class="section-title">Additional Cash Flow</h2>
+                        <div class="form-group">
+                            <label for="fixed-amount">Add Fixed Dollar Amount ($)</label>
+                            <input type="number" id="fixed-amount" value="0" placeholder="Enter amount">
+                            <span class="helper-text">Side income, expense cuts, restructuring, etc.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="percent-increase">Add % to Freed Cash Flow (%)</label>
+                            <input type="number" id="percent-increase" value="0" step="0.1"
+                                placeholder="Enter percentage">
+                            <span class="helper-text">Increase freed cash by % (1% adds $0/mo based on current freed
+                                amount)</span>
+                        </div>
+                    </div>
+
+                    <!-- New Consolidation Loan Section -->
+                    <div class="form-section">
+                        <h2 class="section-title">New Consolidation Loan</h2>
+                        <div class="form-group">
+                            <label for="new-apr">New Loan APR (%)</label>
+                            <input type="number" id="new-apr" value="0" step="0.1" placeholder="Enter APR">
+                            <span class="helper-text">APR of consolidation loan</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="loan-term">New Loan Term (Years)</label>
+                            <input type="number" id="loan-term" value="0" placeholder="Enter years">
+                            <span class="helper-text">Years for the consolidation loan</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="program-costs">One-time Program/Refinancing Costs ($)</label>
+                            <input type="number" id="program-costs" value="0" placeholder="Enter amount">
+                            <span class="helper-text">Financed into the new loan</span>
+                        </div>
+                    </div>
+
+                    <!-- Allocation Section -->
+                    <div class="form-section">
+                        <h2 class="section-title">What To Do With Freed Cash?</h2>
+                        <div class="allocation-inputs">
+                            <div class="form-group">
+                                <label for="extra-principal">Extra Principal (%)</label>
+                                <input type="number" id="extra-principal" value="25" step="1" min="0" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="investing">Investing (%)</label>
+                                <input type="number" id="investing" value="25" step="1" min="0" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="emergency-fund">Emergency Fund (%)</label>
+                                <input type="number" id="emergency-fund" value="25" step="1" min="0" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="savings">Savings (%)</label>
+                                <input type="number" id="savings" value="25" step="1" min="0" max="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Investment Return -->
+                    <div class="form-section">
+                        <h2 class="section-title"></h2>
+                        <div class="allocation-inputs">
+                            <div class="form-group">
+                                <label for="investment-annual-return">Investment Annual Return (%)</label>
+                                <input type="number" id="investment-annual-return" value="0" step="1" min="0"
+                                    max="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="saving-annual-return">Savings Annual Return (%)</label>
+                                <input type="number" id="saving-annual-return" value="0" step="1" min="0" max="100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Results -->
+                <div class="results-panel">
+                    <!-- Monthly Cash Flow Freed -->
+                    <div class="result-card large">
+                        <div class="result-label">Monthly Cash Flow Freed</div>
+                        <div class="result-value">$28</div>
+                        <div class="result-unit">per month</div>
+                    </div>
+
+                    <!-- Monthly Breakdown -->
+                    <div class="breakdown-grid">
+                        <div class="breakdown-item">
+                            <div class="breakdown-label">Extra Principal</div>
+                            <div class="breakdown-value">$7</div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-label">Investing</div>
+                            <div class="breakdown-value">$7</div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-label">Emergency</div>
+                            <div class="breakdown-value">$7</div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-label">Savings</div>
+                            <div class="breakdown-value">$7</div>
+                        </div>
+                    </div>
+
+                    <!-- Reference Table -->
+                    <div class="table-section">
+                        <h3>Credit Card Minimum Payments Reference</h3>
+                        <table class="reference-table">
+                            <thead>
+                                <tr>
+                                    <th>Balance</th>
+                                    <th>24% APR</th>
+                                    <th>26% APR</th>
+                                    <th>28% APR</th>
+                                    <th>30% APR</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>$10,000</td>
+                                    <td>$300</td>
+                                    <td>$317</td>
+                                    <td>$333</td>
+                                    <td>$350</td>
+                                </tr>
+                                <tr>
+                                    <td>$20,000</td>
+                                    <td>$600</td>
+                                    <td>$633</td>
+                                    <td>$667</td>
+                                    <td>$700</td>
+                                </tr>
+                                <tr>
+                                    <td>$30,000</td>
+                                    <td>$900</td>
+                                    <td>$950</td>
+                                    <td>$1,000</td>
+                                    <td>$1,050</td>
+                                </tr>
+                                <tr>
+                                    <td>$40,000</td>
+                                    <td>$1,200</td>
+                                    <td>$1,267</td>
+                                    <td>$1,333</td>
+                                    <td>$1,400</td>
+                                </tr>
+                                <tr>
+                                    <td>$50,000</td>
+                                    <td>$1,500</td>
+                                    <td>$1,583</td>
+                                    <td>$1,667</td>
+                                    <td>$1,750</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Financial Impact Over Time -->
+                    <div class="impact-section">
+                        <h3>Financial Impact Over Time</h3>
+                        <div class="impact-grid">
+                            <div class="impact-item">
+                                <div class="impact-timeframe">90 Days</div>
+                                <div class="impact-amount">$1,673</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-timeframe">6 Months</div>
+                                <div class="impact-amount">$3,378</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-timeframe">1 Year</div>
+                                <div class="impact-amount">$6,892</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-timeframe">3 Years</div>
+                                <div class="impact-amount">$22,694</div>
+                            </div>
+                            <div class="impact-item">
+                                <div class="impact-timeframe">5 Years</div>
+                                <div class="impact-amount">$42,348</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Money goes Table -->
+                    <div class="table-section">
+                        <h3>Where Your Money Goes</h3>
+                        <table class="money-goes-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>6 Mo</th>
+                                    <th>1 Yr</th>
+                                    <th>3 Yr</th>
+                                    <th>5 Yr</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Extra Principal</td>
+                                    <td>$42</td>
+                                    <td>$84</td>
+                                    <td>$252</td>
+                                    <td>$420</td>
+                                </tr>
+                                <tr>
+                                    <td>Investing</td>
+                                    <td>$43</td>
+                                    <td>$86</td>
+                                    <td>$275</td>
+                                    <td>$488</td>
+                                </tr>
+                                <tr>
+                                    <td>Emergency</td>
+                                    <td>$42</td>
+                                    <td>$86</td>
+                                    <td>$267</td>
+                                    <td>$464</td>
+                                </tr>
+                                <tr>
+                                    <td>Savings</td>
+                                    <td>$42</td>
+                                    <td>$86</td>
+                                    <td>$267</td>
+                                    <td>$464</td>
+                                </tr>
+                                <tr>
+                                    <td>Interest Saved</td>
+                                    <td>$3,209</td>
+                                    <td>$6,551</td>
+                                    <td>$21,633</td>
+                                    <td>$40,512</td>
+                                </tr>
+                                <tr>
+                                    <td>Total Impact</td>
+                                    <td>$3,378</td>
+                                    <td>$6,892</td>
+                                    <td>$22,694</td>
+                                    <td>$42,348</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Monthly Cash Flow Freed -->
+                    <div class="result-card large">
+                        <div class="result-label">Debt-free in</div>
+                        <div class="result-value">Jan 2031</div>
+                        <div class="result-unit">(5 years)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-container">
+                    <h3>Cash Growth Over Time</h3>
+                    <canvas id="cashGrowthChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Debt Paydown Comparison</h3>
+                    <canvas id="debtPaydownChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="./calculator.js"></script>
+    <script src="./charts.js"></script>
+</body>
+
+</html>

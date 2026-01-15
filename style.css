@@ -1,0 +1,387 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    background: white;
+    color: #2c3e50;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+/* Header */
+.header {
+    background: #8b3534;
+    color: white;
+    padding: 60px 40px;
+    border-radius: 15px 15px 0px 0px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    text-align: center;
+}
+
+.header-content h1 {
+    font-size: 4.5em;
+    font-weight: 700;
+}
+
+.header-content p {
+    font-size: 1.5em;
+}
+
+/* Main Content */
+.main-content {
+    margin-bottom: 40px;
+}
+
+.charts-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.calculator-section {
+    display: grid;
+    background: white;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 30px;
+    border-radius: 0px 0px 15px 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Input Panel */
+.input-panel {
+    background: #8b3534;
+    margin: 30px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.form-section {
+    margin-bottom: 30px;
+}
+
+.form-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid white;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: white;
+    font-size: 0.95em;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px 15px;
+    border: 2px solid #ecf0f1;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    background: #f8c4b7;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #3498db;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.helper-text {
+    display: block;
+    font-size: 0.85em;
+    color: white;
+    margin-top: 6px;
+    font-style: italic;
+}
+
+.allocation-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Results Panel */
+.results-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin: 30px;
+}
+
+.result-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    /* border-left: 5px solid #3498db; */
+}
+
+.result-card.large {
+    background: #d9695e;
+    color: white;
+    padding: 40px 30px;
+}
+
+.result-label,
+.result-unit {
+    font-size: 1.5em;
+    color: white;
+}
+
+.result-value {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+/* Breakdown Grid */
+.breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.breakdown-item {
+    background: #8b3534;
+    padding: 20px;
+    border-radius: 8px;
+    /* border: 2px solid #ecf0f1; */
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.breakdown-label {
+    font-size: 1.2em;
+    color: white;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.breakdown-value {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: white;
+}
+
+/* Impact Section */
+.impact-section h3 {
+    margin-bottom: 15px;
+    color: #8b3534;
+    font-size: 1.5em;
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.impact-item {
+    background: #d9695e;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px solid #ecf0f1;
+}
+
+.impact-timeframe {
+    font-size: 1em;
+    color: white;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.impact-amount {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: white;
+}
+
+/* Charts Section */
+.chart-container {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    /* box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); */
+}
+
+.chart-container h3 {
+    margin-bottom: 20px;
+    color: #8b3534;
+    font-size: 1.5em;
+}
+
+.chart-container canvas {
+    max-height: 400px;
+    height: 400px !important;
+    width: 100% !important;
+}
+
+/* Table Section */
+.table-section {
+    background: #f8c4b7;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.table-section h3 {
+    margin-bottom: 15px;
+    color: #8b3534;
+    font-size: 1.5em;
+}
+
+.reference-table, .money-goes-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.reference-table thead, .money-goes-table thead {
+    background: white;
+}
+
+.reference-table th, .money-goes-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #8b3534;
+    border-bottom: 2px solid white;
+}
+
+.reference-table td, .money-goes-table td {
+    padding: 15px;
+    border-bottom: 1px solid white;
+    color: #8b3534;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .calculator-section {
+        grid-template-columns: 1fr;
+    }
+
+    .charts-section {
+        grid-template-columns: 1fr;
+    }
+
+    .header-content h1 {
+        font-size: 2em;
+    }
+
+    .allocation-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .breakdown-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .calculator-section {
+        display: block;
+    }
+
+    h3 {
+        font-size: 1em !important;
+    }
+
+    .table-section {
+        padding: 20px;
+    }
+
+    .input-panel,
+    .results-panel {
+        /* padding: 20px; */
+        margin: 15px
+    }
+
+    .section-title {
+        font-size: 1em;
+    }
+
+    .result-value {
+        font-size: 2em;
+    }
+
+    .breakdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header {
+        padding: 40px 20px;
+    }
+
+    .header-content h1 {
+        font-size: 1.5em;
+    }
+
+    .header-content p {
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 10px;
+    }
+
+    .breakdown-grid,
+    .impact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reference-table, .money-goes-table {
+        font-size: 0.85em;
+    }
+
+    .reference-table th,
+    .reference-table td,
+    .money-goes-table th,
+    .money-goes-table td {
+        padding:5px;
+        text-align: center;
+    }
+
+    .chart-container{
+        padding: 20px;
+    }
+
+    .result-value {
+        font-size: 1.8em;
+    }
+}
